@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio Digital | Ananda Andromeda Jaya — Calon Guru SD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==================== DESIGN TOKENS: WARM EDUCATOR + DIGITAL NOTEBOOK ==================== */
+    :root {
+      --bg: #FDFBF7;
+      --bg-alt: #F4EFE6;
+      --surface: #FFFFFF;
+      --border: #E5DEC9;
+      --text: #1B4332;
+      --text-body: #32423A;
+      --text-muted: #5C6F65;
+      --primary: #1B4332;
+      --primary-soft: #2D6A4F;
+      --accent: #E07A5F;
+      --accent-dark: #C85A3A;
+      --gold: #D4A373;
+      --hl: #FEF08A;
+      --hl-text: #1B4332;
+      --dot: rgba(27, 67, 50, 0.08);
+      --shadow: 0 8px 24px rgba(27, 67, 50, 0.06);
+      --radius: 20px;
+      --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html.dark {
+      --bg: #0F1F18;
+      --bg-alt: #13251D;
+      --surface: #162A21;
+      --border: #254236;
+      --text: #F3EFE6;
+      --text-body: #DCE5DF;
+      --text-muted: #9DB5A8;
+      --primary: #52B788;
+      --primary-soft: #2D6A4F;
+      --accent: #F28B6F;
+      --accent-dark: #E07A5F;
+      --gold: #E9C46A;
+      --hl: rgba(242, 139, 111, 0.25);
+      --hl-text: #FEF3C7;
+      --dot: rgba(110, 231, 183, 0.06);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0;
+      overflow-x: clip;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1.25px, transparent 1.25px);
+      background-size: 22px 22px;
+      color: var(--text-body);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    h1, h2, h3, h4 { font-family: var(--font-serif); color: var(--text); margin: 0; line-height: 1.25; }
+    p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .container { max-width: 1120px; width: 100%; margin: 0 auto; padding: 0 16px; }
+    .section { padding: 52px 0; border-top: 1px solid var(--border); }
+    .section-alt { background-color: var(--bg-alt); }
+    .section-kicker {
+      display: inline-block; font-size: 11px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.14em;
+      color: var(--accent-dark); margin-bottom: 6px;
+    }
+    html.dark .section-kicker { color: var(--accent); }
+    .section-title { font-size: clamp(22px, 3.6vw, 34px); margin-bottom: 8px; }
+    .section-desc { font-size: 14px; color: var(--text-muted); max-width: 720px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .notebook-card {
+      background-image: linear-gradient(to bottom, transparent 29px, rgba(229, 222, 201, 0.42) 30px);
+      background-size: 100% 30px;
+    }
+    html.dark .notebook-card {
+      background-image: linear-gradient(to bottom, transparent 29px, rgba(37, 66, 54, 0.42) 30px);
+    }
+
+    /* Sapuan Stabilo */
+    .hl {
+      background-image: linear-gradient(120deg, var(--hl) 0%, var(--hl) 100%);
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      background-position: 0 85%;
+      color: var(--hl-text);
+      padding: 1px 6px; border-radius: 6px; font-weight: 600;
+      animation: hlSweep 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes hlSweep { 0% { background-size: 0% 100%; } 100% { background-size: 100% 100%; } }
+
+    /* Ambient Floating Blobs */
+    .ambient-blobs { position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(64px); opacity: 0.2; }
+    .blob-1 { width: 340px; height: 340px; top: -80px; right: -60px; background: radial-gradient(circle, #E07A5F 0%, transparent 70%); animation: blob1 18s ease-in-out infinite alternate; }
+    .blob-2 { width: 380px; height: 380px; bottom: 8%; left: -90px; background: radial-gradient(circle, #2D6A4F 0%, transparent 70%); animation: blob2 22s ease-in-out infinite alternate; }
+    html.dark .blob { opacity: 0.13; }
+    @keyframes blob1 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(-34px, 38px) scale(1.1); } }
+    @keyframes blob2 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(40px, -28px) scale(1.08); } }
+
+    @keyframes microRise { 0% { transform: translateY(10px) scale(0.994); } 100% { transform: translateY(0) scale(1); } }
+    .anim-rise { animation: microRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #2D6A4F; position: relative; display: inline-block; flex-shrink: 0; }
+    .pulse-dot::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid #2D6A4F; animation: pulseRing 1.9s ease-out infinite; }
+    html.dark .pulse-dot { background: #6EE7B7; }
+    html.dark .pulse-dot::after { border-color: #6EE7B7; }
+    @keyframes pulseRing { 0% { transform: scale(0.7); opacity: 0.9; } 100% { transform: scale(2.1); opacity: 0; } }
+
+    /* ==================== BADGES & BUTTONS ==================== */
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge-forest { background: rgba(27, 67, 50, 0.1); color: var(--text); border: 1px solid rgba(27, 67, 50, 0.18); }
+    html.dark .badge-forest { background: rgba(82, 183, 136, 0.16); border-color: rgba(82, 183, 136, 0.3); }
+    .badge-terra { background: rgba(224, 122, 95, 0.15); color: var(--accent-dark); border: 1px solid rgba(224, 122, 95, 0.3); }
+    html.dark .badge-terra { color: #F28B6F; }
+
+    .btn {
+      position: relative; overflow: hidden;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 13px; border-radius: 12px; font-size: 12px; font-weight: 700;
+      border: 1px solid transparent; white-space: nowrap;
+      transition: transform 0.22s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1.5px); }
+    .btn:active { transform: scale(0.97); }
+    .btn-ripple { position: absolute; border-radius: 50%; transform: scale(0); background: rgba(255, 255, 255, 0.36); pointer-events: none; animation: rippleAnim 0.55s ease-out forwards; }
+    @keyframes rippleAnim { to { transform: scale(3.5); opacity: 0; } }
+    .btn-primary { background: #1B4332; color: #FFFFFF; }
+    .btn-primary:hover { background: #2D6A4F; box-shadow: 0 6px 16px rgba(27, 67, 50, 0.2); }
+    html.dark .btn-primary { background: #2D6A4F; }
+    .btn-accent { background: var(--accent); color: #FFFFFF; }
+    .btn-accent:hover { background: var(--accent-dark); box-shadow: 0 6px 16px rgba(224, 122, 95, 0.25); }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent-dark); }
+    .btn-icon { padding: 8px 10px; }
+
+    /* ==================== PROGRESS BAR & NAVBAR ==================== */
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3.5px; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--gold), var(--primary), var(--accent));
+      background-size: 220% 100%; animation: shimmerMove 3.2s linear infinite; z-index: 95;
+    }
+    @keyframes shimmerMove { 0% { background-position: 0% 50%; } 100% { background-position: 220% 50%; } }
+    .navbar {
+      position: sticky; top: 0; z-index: 70;
+      background: rgba(253, 251, 247, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    html.dark .navbar { background: rgba(15, 31, 24, 0.92); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 11px; flex-shrink: 0;
+      background: #1B4332; color: #FDFBF7; display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif); font-weight: 800; font-size: 17px; border: 1.5px solid #D4A373;
+    }
+    .brand-title { font-family: var(--font-serif); font-weight: 700; font-size: 14.5px; color: var(--text); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 10.5px; font-weight: 700; color: var(--accent-dark); display: block; }
+    html.dark .brand-sub { color: var(--accent); }
+    .nav-links { display: none; align-items: center; gap: 14px; font-size: 13px; font-weight: 700; color: var(--text-muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent-dark); }
+    html.dark .nav-links a:hover, html.dark .nav-links a.active { color: var(--accent); }
+    .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .nav-desktop-btn { display: none; }
+    .mobile-menu { display: none; flex-direction: column; gap: 4px; padding: 12px 16px 16px; border-top: 1px solid var(--border); background: var(--surface); }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a, .mobile-menu button { padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--text); text-align: left; border: none; background: transparent; }
+    .mobile-menu a:hover, .mobile-menu button:hover { background: var(--bg-alt); }
+
+    /* ==================== HERO BENTO GRID ==================== */
+    .hero { padding: 30px 0 46px; }
+    .bento-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .hero-profile { position: relative; overflow: hidden; }
+    .hero-svg { position: absolute; right: -8px; bottom: -8px; width: 175px; height: 175px; opacity: 0.16; pointer-events: none; }
+    .svg-float { animation: svgFloat 5.5s ease-in-out infinite; transform-origin: center; }
+    .svg-float-slow { animation: svgFloat 7s ease-in-out infinite reverse; transform-origin: center; }
+    .svg-twinkle { animation: svgTwinkle 2.6s ease-in-out infinite; transform-origin: center; }
+    @keyframes svgFloat { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-7px) rotate(2deg); } }
+    @keyframes svgTwinkle { 0%, 100% { transform: scale(1); opacity: 0.95; } 50% { transform: scale(0.72); opacity: 0.35; } }
+
+    .profile-flex { display: flex; flex-direction: column; gap: 18px; position: relative; z-index: 1; }
+    .profile-info { min-width: 0; flex: 1; }
+    .hero-name { font-size: clamp(24px, 4vw, 34px); margin-bottom: 2px; }
+    .typewriter-row { min-height: 26px; display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; color: var(--accent-dark); margin-bottom: 6px; }
+    html.dark .typewriter-row { color: var(--accent); }
+    .tw-cursor { display: inline-block; width: 2px; height: 15px; background: currentColor; animation: blink 0.85s steps(2, start) infinite; }
+    @keyframes blink { to { opacity: 0; } }
+    .hero-meta { font-size: 13.5px; color: var(--text-muted); margin-bottom: 12px; }
+    .hero-bio { font-size: 14px; line-height: 1.7; margin-bottom: 16px; }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .hero-course { display: flex; flex-wrap: wrap; gap: 8px 18px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 12px; color: var(--text-muted); }
+
+    /* Portrait Frame */
+    .avatar-wrap { position: relative; width: 108px; flex-shrink: 0; }
+    .avatar-box { width: 108px; height: 128px; border-radius: 18px; padding: 3px; background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 50%, #E07A5F 100%); box-shadow: 0 10px 24px rgba(27, 67, 50, 0.16); }
+    .avatar-inner { width: 100%; height: 100%; border-radius: 15px; background: #1B4332; color: #FDFBF7; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; position: relative; border: 2px solid var(--surface); }
+    .avatar-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: none; }
+    .avatar-photo.loaded { display: block; }
+    .avatar-monogram { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .avatar-monogram.hide { display: none; }
+    .avatar-initials { font-family: var(--font-serif); font-size: 28px; font-weight: 800; color: #E9C46A; letter-spacing: 0.04em; }
+    .avatar-role { font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.14em; opacity: 0.88; font-weight: 700; margin-top: 2px; }
+    .photo-upload-btn {
+      position: absolute; right: -6px; bottom: -6px; width: 32px; height: 32px; border-radius: 50%;
+      background: #E07A5F; color: #FFFFFF; border: 2.5px solid var(--surface);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22); transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .photo-upload-btn:hover { transform: scale(1.08); background: #C85A3A; }
+
+    /* Stats & Vision */
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .stat-card { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: 16px; }
+    .stat-card:hover { transform: translateY(-4px) scale(1.015); border-color: var(--accent); box-shadow: 0 12px 26px rgba(27, 67, 50, 0.12); }
+    .stat-num { font-family: var(--font-serif); font-size: 30px; font-weight: 800; color: var(--text); line-height: 1; }
+    .stat-label { font-size: 12px; font-weight: 700; color: var(--text); }
+    .stat-sub { font-size: 11px; color: var(--text-muted); }
+
+    .vision-card { position: relative; overflow: hidden; background: linear-gradient(135deg, #1B4332 0%, #245540 100%); color: #FDFBF7; border: 1px solid #2D6A4F; }
+    .vision-card::after, .work-banner::after { content: ""; position: absolute; top: 0; left: -120%; width: 65%; height: 100%; background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.14) 50%, transparent 80%); transition: left 0.7s ease; pointer-events: none; }
+    .vision-card:hover::after, .work-card:hover .work-banner::after { left: 135%; }
+    .vision-card h3 { color: #E9C46A; font-size: 11.5px; font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 10px; }
+    .vision-quote { font-family: var(--font-serif); font-size: clamp(17px, 2.4vw, 22px); line-height: 1.45; margin-bottom: 18px; color: #FDFBF7; }
+    .vision-quote .hl { background-image: linear-gradient(120deg, rgba(233, 196, 106, 0.28) 0%, rgba(233, 196, 106, 0.28) 100%); color: #FFFBEB; }
+    .mission-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .mission-item { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; padding: 11px 14px; font-size: 13px; color: #F3F4EF; transition: transform 0.25s ease, background-color 0.2s ease; }
+    .mission-item:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.13); }
+
+    /* ==================== TABS, ACCORDION & FILTERS ==================== */
+    .tab-group { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 5px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin: 16px 0; max-width: 100%; }
+    .tab-btn { padding: 8px 13px; border-radius: 10px; border: none; background: transparent; font-size: 12px; font-weight: 700; color: var(--text-muted); transition: all 0.2s ease; }
+    .tab-btn.active { background: #1B4332; color: #FFFFFF; }
+    html.dark .tab-btn.active { background: #2D6A4F; }
+
+    .compare-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; }
+    .compare-card { border-left: 4px solid var(--accent); }
+    .compare-card.before { border-left-color: var(--gold); }
+    .compare-card h3 { font-size: 18px; margin: 10px 0 8px; }
+    .compare-card p { font-size: 14px; line-height: 1.75; }
+
+    .acc-header-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .mini-progress-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .mini-track { width: 110px; height: 8px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .mini-bar { height: 100%; width: 16.6%; background: linear-gradient(90deg, #1B4332, #E07A5F, #1B4332); background-size: 200% 100%; animation: shimmerMove 3s linear infinite; transition: width 0.35s ease; }
+
+    .acc-list { display: flex; flex-direction: column; gap: 10px; }
+    .acc-item { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: border-color 0.25s ease, box-shadow 0.25s ease; }
+    .acc-item.open { border-color: rgba(224, 122, 95, 0.45); box-shadow: 0 6px 18px rgba(27, 67, 50, 0.06); }
+    .acc-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; background: transparent; border: none; text-align: left; }
+    .acc-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .m-badge { padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; background: #1B4332; color: #FFFFFF; flex-shrink: 0; }
+    .m-badge.sage { background: #2D6A4F; }
+    .m-badge.terra { background: #E07A5F; }
+    .acc-title { font-weight: 700; font-size: 14px; color: var(--text); }
+    .acc-chevron { width: 18px; height: 18px; color: var(--accent); transition: transform 0.3s ease; flex-shrink: 0; }
+    .acc-item.open .acc-chevron { transform: rotate(180deg); }
+    .acc-body-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
+    .acc-item.open .acc-body-wrap { grid-template-rows: 1fr; }
+    .acc-body-inner { overflow: hidden; min-height: 0; }
+    .acc-body { padding: 14px 16px 16px; font-size: 14px; border-top: 1px solid var(--border); color: var(--text-body); }
+
+    /* ==================== KARYA TERBAIK ==================== */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .pill-btn { padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; border: 1px solid var(--border); background: var(--surface); color: var(--text); transition: all 0.2s ease; }
+    .pill-btn.active { background: #1B4332; color: #FFFFFF; border-color: #1B4332; }
+    html.dark .pill-btn.active { background: #2D6A4F; border-color: #2D6A4F; }
+
+    .works-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 20px; }
+    .work-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.25s ease; }
+    .work-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 14px 30px rgba(27, 67, 50, 0.13); }
+    .work-banner { position: relative; overflow: hidden; padding: 18px; color: #FDFBF7; background: linear-gradient(135deg, #1B4332, #2D6A4F); cursor: pointer; }
+    .work-banner.b2 { background: linear-gradient(135deg, #2D6A4F, #3A7D5C); }
+    .work-banner.b3 { background: linear-gradient(135deg, #143326, #2D6A4F); }
+    .work-banner-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .work-tag { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 8px; background: rgba(255, 255, 255, 0.16); }
+    .work-cpmk { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 8px; background: #E07A5F; color: #FFF; }
+    .work-banner h3 { color: #FFFFFF; font-size: 17.5px; }
+    .work-body { padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; flex: 1; }
+    .work-body p { font-size: 13.5px; }
+    .work-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 14px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+
+    /* ==================== KOMPETENSI RADAR & SIMULASI ==================== */
+    .comp-layout { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 20px; }
+    .radar-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+    .radar-svg { width: 100%; max-width: 350px; height: auto; }
+    .radar-vertex { cursor: pointer; }
+    .radar-pulse { fill: none; stroke: #E07A5F; stroke-width: 2; pointer-events: none; transform-box: fill-box; transform-origin: center; animation: sonarPulse 1.8s ease-out infinite; }
+    @keyframes sonarPulse { 0% { transform: scale(0.75); opacity: 0.9; } 100% { transform: scale(2.4); opacity: 0; } }
+    .radar-label { cursor: pointer; font-size: 11.5px; font-weight: 700; fill: var(--text); }
+    .radar-label:hover { fill: var(--accent-dark); }
+
+    .progress-track { width: 100%; height: 10px; border-radius: 999px; background: var(--bg-alt); overflow: hidden; margin: 8px 0 16px; }
+    .progress-bar { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #1B4332, #2D6A4F, #E07A5F, #2D6A4F); background-size: 220% 100%; animation: shimmerMove 3.2s linear infinite; transition: width 0.45s ease; }
+    .info-block { margin-bottom: 12px; }
+    .info-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary-soft); margin-bottom: 3px; }
+    html.dark .info-label { color: #6EE7B7; }
+    .focus-box { background: rgba(224, 122, 95, 0.1); border: 1px solid rgba(224, 122, 95, 0.28); border-radius: 14px; padding: 13px; }
+    .focus-box .info-label { color: var(--accent-dark); }
+    html.dark .focus-box .info-label { color: #F28B6F; }
+
+    .all-comp-grid { display: none; grid-template-columns: 1fr; gap: 14px; margin-top: 18px; }
+    .all-comp-grid.show { display: grid; }
+
+    .sim-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .sim-options { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .sim-opt { display: flex; align-items: flex-start; gap: 11px; width: 100%; text-align: left; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg); color: var(--text-body); font-size: 13.5px; transition: all 0.2s ease; }
+    .sim-opt:hover { border-color: var(--accent); }
+    .sim-opt.selected-good { background: rgba(45, 106, 79, 0.14); border-color: #2D6A4F; font-weight: 600; }
+    .sim-opt.selected-warn { background: rgba(224, 122, 95, 0.14); border-color: #E07A5F; font-weight: 600; }
+    .opt-letter { width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0; background: rgba(27, 67, 50, 0.1); color: var(--text); font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .sim-feedback { display: none; margin-top: 14px; padding: 14px; border-radius: 14px; font-size: 13.5px; border: 1px solid var(--border); }
+    .sim-feedback.show { display: block; }
+    .sim-feedback.good { background: rgba(45, 106, 79, 0.12); border-color: rgba(45, 106, 79, 0.35); }
+    .sim-feedback.warn { background: rgba(224, 122, 95, 0.12); border-color: rgba(224, 122, 95, 0.35); }
+
+    /* ==================== ROADMAP TIMELINE + CHECKLIST ==================== */
+    .roadmap-meter { margin-top: 16px; }
+    .timeline { position: relative; padding-left: 34px; margin-top: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .timeline::before { content: ""; position: absolute; left: 13px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(to bottom, #1B4332, #D4A373, #E07A5F); }
+    .tl-item { position: relative; }
+    .tl-dot {
+      position: absolute; left: -34px; top: 14px; width: 28px; height: 28px; border-radius: 50%;
+      background: #1B4332; color: #FDFBF7; border: 2px solid var(--surface);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; box-shadow: 0 3px 10px rgba(27, 67, 50, 0.18);
+    }
+    .tl-dot.terra { background: #E07A5F; }
+    .tl-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); transition: transform 0.28s ease, border-color 0.25s ease; }
+    .tl-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .tl-card.highlight { border: 2px solid var(--accent); }
+    .tl-btn { width: 100%; text-align: left; padding: 16px 18px; background: transparent; border: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .tl-detail-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
+    .tl-item.open .tl-detail-wrap { grid-template-rows: 1fr; }
+    .tl-detail-inner { overflow: hidden; min-height: 0; }
+    .tl-detail { padding: 14px 18px 16px; border-top: 1px solid var(--border); font-size: 13.5px; }
+    .tl-item.open .acc-chevron { transform: rotate(180deg); }
+
+    .check-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .check-row { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); font-size: 13px; cursor: pointer; }
+    .check-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: #1B4332; margin-top: 2px; flex-shrink: 0; }
+    .check-row.checked { background: rgba(45, 106, 79, 0.1); border-color: rgba(45, 106, 79, 0.35); }
+    .check-row.checked span { text-decoration: line-through; opacity: 0.85; }
+
+    /* ==================== PUSTAKA & ORISINALITAS ==================== */
+    .search-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0; }
+    .search-input { flex: 1; min-width: 200px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit; font-size: 13.5px; }
+    .search-input:focus { outline: none; border-color: var(--accent); }
+    .bib-list { display: flex; flex-direction: column; }
+    .bib-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+    .bib-item:last-child { border-bottom: none; }
+    .bib-text { padding-left: 20px; text-indent: -20px; }
+
+    .orig-box { margin-top: 24px; border-left: 4px solid #1B4332; }
+    .sig-row { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; font-size: 13px; }
+
+    /* ==================== FOOTER, MODALS, QUICK JUMP, TOAST ==================== */
+    footer { background: #1B4332; color: rgba(253, 251, 247, 0.9); padding: 34px 0 84px; font-size: 12.5px; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(15, 31, 24, 0.72); backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 14px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; max-width: 620px; width: 100%; max-height: 88vh; overflow: hidden; display: flex; flex-direction: column; animation: modalZoom 0.25s ease-out both; }
+    @keyframes modalZoom { 0% { transform: scale(0.94) translateY(8px); } 100% { transform: scale(1) translateY(0); } }
+    .modal-head { background: #1B4332; color: #FFF; padding: 16px 20px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .modal-head h3 { color: #FFF; font-size: 17.5px; margin-top: 4px; }
+    .modal-close { background: transparent; border: none; color: #FFF; font-size: 20px; line-height: 1; padding: 4px; }
+    .modal-body { padding: 18px 20px; overflow-y: auto; font-size: 13.5px; display: flex; flex-direction: column; gap: 10px; }
+    .modal-foot { padding: 13px 20px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--bg-alt); flex-wrap: wrap; }
+    .rubric-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 13px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg); }
+
+    .qj-bar { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); width: calc(100% - 20px); max-width: 640px; z-index: 60; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 16px; padding: 6px; display: flex; justify-content: space-between; gap: 4px; overflow-x: auto; box-shadow: 0 8px 22px rgba(27, 67, 50, 0.14); }
+    html.dark .qj-bar { background: rgba(22, 42, 33, 0.94); }
+    .qj-bar a { font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 10px; color: var(--text-muted); white-space: nowrap; }
+    .qj-bar a.active { background: rgba(224, 122, 95, 0.18); color: var(--accent-dark); }
+    html.dark .qj-bar a.active { color: var(--accent); }
+
+    #toast { position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%); background: #1B4332; color: #FFF; padding: 10px 18px; border-radius: 12px; font-size: 12px; font-weight: 700; z-index: 120; display: none; border: 1px solid #D4A373; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22); white-space: nowrap; max-width: 90vw; overflow: hidden; text-overflow: ellipsis; }
+    #toast.show { display: block; animation: microRise 0.22s ease-out both; }
+
+    .confetti-piece { position: fixed; pointer-events: none; z-index: 130; width: 9px; height: 9px; border-radius: 2px; animation: confettiFly 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes confettiFly { 0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.4); opacity: 0; } }
+
+    .hidden { display: none !important; }
+    .print-header { display: none; }
+    .print-avatar { width: 52px; height: 62px; border-radius: 10px; object-fit: cover; object-position: center 15%; border: 2px solid #1B4332; display: none; }
+    .print-avatar.loaded { display: block; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+
+    @media (min-width: 768px) {
+      .profile-flex { flex-direction: row; align-items: flex-start; }
+      .mission-grid { grid-template-columns: repeat(2, 1fr); }
+      .compare-grid.two-col { grid-template-columns: repeat(2, 1fr); }
+      .works-grid { grid-template-columns: repeat(3, 1fr); }
+      .all-comp-grid.show { grid-template-columns: repeat(2, 1fr); }
+      .nav-desktop-btn { display: inline-flex; }
+    }
+    @media (min-width: 980px) {
+      .nav-links { display: flex; }
+      #menu-toggle { display: none; }
+      .bento-grid { grid-template-columns: 8fr 4fr; }
+      .bento-full { grid-column: 1 / -1; }
+      .comp-layout { grid-template-columns: 5fr 7fr; align-items: stretch; }
+    }
+
+    @media print {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      body, html.dark { background: #FFF !important; background-image: none !important; color: #111 !important; font-size: 9.5pt; }
+      #scroll-progress, .navbar, .mobile-menu, .qj-bar, .no-print, #toast, .modal-backdrop, .ambient-blobs, .confetti-piece { display: none !important; }
+      .print-header { display: flex !important; justify-content: space-between; align-items: center; border-bottom: 2px solid #1B4332; padding-bottom: 10px; margin-bottom: 16px; }
+      .section { padding: 14px 0; page-break-inside: avoid; }
+      .card, .work-card, .tl-card, .acc-item { box-shadow: none !important; border: 1px solid #CBD5E1 !important; background: #FFF !important; }
+      .vision-card { background: #F4F7F5 !important; color: #1B4332 !important; }
+      .vision-card h3, .vision-card p, .vision-card .mission-item { color: #1B4332 !important; border-color: #CBD5E1 !important; }
+      .acc-body-wrap, .tl-detail-wrap { grid-template-rows: 1fr !important; }
+      .all-comp-grid { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; }
+      #comp-single-wrap { display: none !important; }
+      .compare-grid { grid-template-columns: repeat(2, 1fr) !important; }
+      #card-before, #card-after { display: block !important; }
+      .bib-item, .work-card { display: flex !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-blobs no-print" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+  <div id="scroll-progress"></div>
+
+  <!-- Header Khusus Cetak PDF -->
+  <div class="container print-header">
+    <div>
+      <strong style="color:#C85A3A;font-size:10px;text-transform:uppercase;">Tugas Akhir (UAS Pilihan 4) · MKK702</strong>
+      <h1 style="font-size:18px;margin-top:2px;">Portofolio Digital Profesi Calon Guru SD</h1>
+      <p style="font-size:11px;color:#555;">Manajemen dan Profesi Pendidikan · Semester III (2 SKS) · Ganjil 2026/2027 · Dosen: Dr. Urip Tisngati, M.Pd.</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;text-align:right;font-size:11px;">
+      <div><strong>Ananda Andromeda Jaya</strong><br />NIM: 2586206111 · Kelas 3/D<br />PGSD STKIP PGRI Pacitan</div>
+      <img id="print-photo" class="print-avatar" alt="Foto Profil" />
+    </div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar no-print">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand">
+        <div class="brand-logo">A</div>
+        <div>
+          <span class="brand-title">Portofolio Calon Guru</span>
+          <span class="brand-sub">PGSD · STKIP PGRI Pacitan</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="#beranda" class="nav-a active">Beranda</a>
+        <a href="#refleksi" class="nav-a">Refleksi</a>
+        <a href="#karya" class="nav-a">Karya</a>
+        <a href="#kompetensi" class="nav-a">Kompetensi</a>
+        <a href="#simulasi" class="nav-a">Simulasi</a>
+        <a href="#roadmap" class="nav-a">Roadmap</a>
+        <a href="#pustaka" class="nav-a">Pustaka</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="btn-uas-nav" type="button" class="btn btn-accent nav-desktop-btn">Cek 6 Komponen</button>
+        <button id="theme-btn" type="button" class="btn btn-outline btn-icon" aria-label="Ganti Mode Gelap atau Terang" title="Mode Gelap/Terang">
+          <span id="theme-icon">🌙</span>
+        </button>
+        <button id="btn-print" type="button" class="btn btn-primary">Cetak PDF</button>
+        <button id="menu-toggle" type="button" class="btn btn-outline btn-icon" aria-label="Buka Menu">☰</button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu">
+      <button id="btn-uas-mobile" type="button" style="color:var(--accent-dark);">★ Cek 6 Komponen UAS</button>
+      <a href="#beranda" class="mob-link">1. Beranda &amp; Visi</a>
+      <a href="#refleksi" class="mob-link">2. Refleksi Belajar (M1–M5)</a>
+      <a href="#karya" class="mob-link">3. Dokumentasi Karya Terbaik</a>
+      <a href="#kompetensi" class="mob-link">4. Analisis 4 Kompetensi Guru</a>
+      <a href="#simulasi" class="mob-link">5. Mini Simulasi Studi Kasus SD</a>
+      <a href="#roadmap" class="mob-link">6. Roadmap Pengembangan &amp; PPG</a>
+      <a href="#pustaka" class="mob-link">7. Daftar Pustaka &amp; Orisinalitas</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. BERANDA (HERO BENTO GRID) ==================== -->
+    <section id="beranda" class="hero">
+      <div class="container">
+        <div class="bento-grid">
+          <div class="card hero-profile anim-rise">
+            <svg class="hero-svg" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+              <circle class="svg-float-slow" cx="118" cy="112" r="56" fill="#2D6A4F" opacity="0.24" />
+              <g class="svg-float">
+                <path d="M38 122C38 122 62 111 88 122C114 111 138 122 138 122V150C138 150 114 139 88 150C62 139 38 150 38 150V122Z" stroke="#1B4332" stroke-width="3" />
+                <path d="M88 122V150" stroke="#1B4332" stroke-width="3" />
+              </g>
+              <g class="svg-float-slow">
+                <path d="M114 44L142 33L170 44L142 55L114 44Z" fill="#D4A373" stroke="#1B4332" stroke-width="2" />
+              </g>
+              <path class="svg-twinkle" d="M58 50L61 57L68 60L61 63L58 70L55 63L48 60L55 57L58 50Z" fill="#E07A5F" />
+            </svg>
+
+            <div class="profile-flex">
+              <div class="avatar-wrap">
+                <div class="avatar-box">
+                  <div class="avatar-inner">
+                    <div id="hero-monogram" class="avatar-monogram">
+                      <span class="avatar-initials">AAJ</span>
+                      <span class="avatar-role">Calon Guru SD</span>
+                    </div>
+                    <img id="hero-photo" class="avatar-photo" alt="Foto Profil Ananda Andromeda Jaya" />
+                  </div>
+                </div>
+                <button id="btn-photo-trigger" type="button" class="photo-upload-btn no-print" title="Ganti Foto" aria-label="Ganti Foto Profil">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                </button>
+                <input id="photo-input" type="file" accept="image/*" class="hidden" />
+              </div>
+
+              <div class="profile-info">
+                <div class="badges">
+                  <span class="badge badge-forest"><span class="pulse-dot"></span> Portofolio Aktif · Ganjil 2026/2027</span>
+                  <span class="badge badge-terra">UAS Pilihan 4 · MKK702 · Sem. III (2 SKS)</span>
+                </div>
+                <h1 class="hero-name">Ananda Andromeda Jaya</h1>
+                <div class="typewriter-row"><span id="tw-text">Calon Guru SD Humanis</span><span class="tw-cursor" aria-hidden="true"></span></div>
+                <p class="hero-meta">NIM: <strong>2586206111</strong> · Kelas: <strong>3/D</strong> · Prodi PGSD STKIP PGRI Pacitan</p>
+                <p class="hero-bio">
+                  Mahasiswa PGSD yang berkomitmen mengembangkan <span class="hl">manajemen kelas humanis</span>, budaya literasi sekolah, pembelajaran mendalam, dan penguatan pendidikan karakter di jenjang SD/MI.
+                </p>
+                <div class="hero-cta-row no-print">
+                  <button id="btn-uas-hero" type="button" class="btn btn-accent">Cek 6 Komponen</button>
+                  <a href="#karya" class="btn btn-outline">Jelajahi 3 Karya</a>
+                </div>
+                <div class="hero-course">
+                  <span>Mata Kuliah: <strong>Manajemen dan Profesi Pendidikan</strong></span>
+                  <span>Dosen Pengampu: <strong>Dr. Urip Tisngati, M.Pd.</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <a href="#refleksi" class="card stat-card"><span class="stat-num" data-count="5">5</span><div><div class="stat-label">Materi (M1–M5)</div><div class="stat-sub">Refleksi 1 Semester</div></div></a>
+            <a href="#karya" class="card stat-card"><span class="stat-num" data-count="3">3</span><div><div class="stat-label">Karya Terbaik</div><div class="stat-sub">Bukti CPMK-1 &amp; 2</div></div></a>
+            <a href="#kompetensi" class="card stat-card"><span class="stat-num" data-count="4">4</span><div><div class="stat-label">Kompetensi Guru</div><div class="stat-sub">Radar 2 Mode</div></div></a>
+            <a href="#pustaka" class="card stat-card"><span class="stat-num" data-count="15">15</span><div><div class="stat-label">Referensi APA</div><div class="stat-sub">Buku, Jurnal, Regulasi</div></div></a>
+          </div>
+
+          <div class="card vision-card bento-full">
+            <h3>Visi &amp; Misi Sebagai Calon Guru Sekolah Dasar</h3>
+            <p class="vision-quote">
+              “Mewujudkan kelas sekolah dasar yang <span class="hl">humanis, inklusif, berbudaya literasi, dan berkarakter</span> melalui manajemen pembelajaran yang adaptif serta keteladanan etika profesi guru.”
+            </p>
+            <div class="mission-grid">
+              <div class="mission-item"><strong>1. Manajemen Kelas Humanis:</strong> Mengelola kelas yang tertib, aman, ramah anak, dan menghargai keunikan setiap peserta didik.</div>
+              <div class="mission-item"><strong>2. Budaya Literasi &amp; Karakter:</strong> Membiasakan literasi harian dan penguatan karakter melalui Gerakan 7 Kebiasaan Anak Hebat.</div>
+              <div class="mission-item"><strong>3. Pembelajaran Mendalam:</strong> Merancang pembelajaran bermakna, menyenangkan, dan berdiferensiasi sesuai kebutuhan siswa SD.</div>
+              <div class="mission-item"><strong>4. Kolaborasi Profesional:</strong> Membangun komunikasi santun dengan orang tua, rekan sejawat, dan komunitas KKG berkelanjutan.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. REFLEKSI PERJALANAN BELAJAR (M1 s.d. M5) ==================== -->
+    <section id="refleksi" class="section">
+      <div class="container">
+        <span class="section-kicker">Komponen 02 · Jurnal Refleksi Akademik</span>
+        <h2 class="section-title">Refleksi Perjalanan Belajar</h2>
+        <p class="section-desc">Pergeseran cara pandang saya terhadap profesi guru SD dan intisari perkembangan pemahaman dari materi M1 hingga M5.</p>
+
+        <div class="tab-group no-print" role="tablist">
+          <button type="button" class="tab-btn cmp-tab" data-mode="before">Sebelum Kuliah</button>
+          <button type="button" class="tab-btn cmp-tab" data-mode="after">Sesudah Kuliah</button>
+          <button type="button" class="tab-btn cmp-tab active" data-mode="both">Bandingkan Berdampingan</button>
+        </div>
+
+        <div id="compare-grid" class="compare-grid two-col">
+          <div id="card-before" class="card notebook-card compare-card before">
+            <span class="badge badge-forest">Sebelum Mengikuti Kuliah</span>
+            <h3>Guru Sebatas Pengajar Materi di Kelas</h3>
+            <p>Awalnya saya mengira tugas guru SD hanya sebatas <span class="hl">menyampaikan materi pelajaran</span> dan memberi nilai rapor. Urusan manajemen kurikulum, sarpras, budaya sekolah, dan humas saya anggap sepenuhnya tugas kepala sekolah dan staf administrasi.</p>
+          </div>
+          <div id="card-after" class="card notebook-card compare-card">
+            <span class="badge badge-terra">Sesudah Mengikuti Kuliah</span>
+            <h3>Manajer Pembelajaran &amp; Penggerak Kultur Sekolah</h3>
+            <p>Setelah mendalami M1–M5, mereviu jurnal ilmiah, dan observasi langsung di SD Negeri 2 Candi, saya menyadari guru SD adalah <span class="hl">manajer pembelajaran, penggerak kultur sekolah, dan teladan etika profesi</span> yang mengelola kurikulum, layanan inklusi, BK, hingga pembiasaan karakter siswa.</p>
+          </div>
+        </div>
+
+        <div class="acc-header-row">
+          <h3 style="font-size:20px;">Intisari Perkembangan Pemahaman (M1 s.d. M5)</h3>
+          <div class="mini-progress-wrap no-print">
+            <span id="read-status" class="badge badge-forest">1/6 materi terbaca</span>
+            <div class="mini-track"><div id="read-bar" class="mini-bar"></div></div>
+            <button id="acc-toggle-all" type="button" class="btn btn-outline">Buka Semua</button>
+          </div>
+        </div>
+        <div id="acc-list" class="acc-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. DOKUMENTASI 3 KARYA TERBAIK ==================== -->
+    <section id="karya" class="section section-alt">
+      <div class="container">
+        <span class="section-kicker">Komponen 03 · Bukti Ketercapaian CPMK</span>
+        <h2 class="section-title">Dokumentasi Karya Terbaik</h2>
+        <p class="section-desc">Tiga karya terbaik selama Semester III. Klik "Lihat Detail" untuk membuka modal bertab atau buka langsung di Google Drive.</p>
+
+        <div class="filter-row no-print">
+          <button type="button" class="pill-btn active work-filter" data-filter="all">Semua (3)</button>
+          <button type="button" class="pill-btn work-filter" data-filter="cpmk1">CPMK-1</button>
+          <button type="button" class="pill-btn work-filter" data-filter="cpmk2">CPMK-2</button>
+        </div>
+        <div id="works-grid" class="works-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ANALISIS 4 KOMPETENSI + RADAR 2 MODE ==================== -->
+    <section id="kompetensi" class="section">
+      <div class="container">
+        <div class="acc-header-row">
+          <div>
+            <span class="section-kicker">Komponen 04 · Evaluasi Diri Profesional</span>
+            <h2 class="section-title">Analisis Diri 4 Kompetensi Guru</h2>
+            <p class="section-desc">Bandingkan <strong>Capaian Sem. III</strong> dengan <strong>Target Pasca PPG</strong>, lalu klik titik di Radar Chart untuk melihat detail tiap kompetensi.</p>
+          </div>
+          <button id="btn-all-comp" type="button" class="btn btn-outline no-print">Tampilkan Semua 4 Kompetensi</button>
+        </div>
+
+        <div id="comp-single-wrap" class="comp-layout">
+          <div class="card radar-wrap">
+            <div class="tab-group no-print" style="margin:0;">
+              <button id="mode-now" type="button" class="tab-btn active radar-mode" data-rmode="now">Capaian Sem. III</button>
+              <button id="mode-ppg" type="button" class="tab-btn radar-mode" data-rmode="ppg">Target Pasca PPG</button>
+            </div>
+
+            <svg viewBox="0 0 380 320" class="radar-svg" role="img" aria-label="Radar Chart 4 Kompetensi Guru">
+              <g fill="none" stroke="currentColor" opacity="0.2" stroke-width="1.2">
+                <polygon points="190,137 213,160 190,183 167,160" />
+                <polygon points="190,114 236,160 190,206 144,160" />
+                <polygon points="190,91 259,160 190,229 121,160" />
+                <polygon points="190,68 282,160 190,252 98,160" stroke-dasharray="4 3" />
+                <line x1="190" y1="68" x2="190" y2="252" />
+                <line x1="98" y1="160" x2="282" y2="160" />
+              </g>
+              <polygon id="radar-poly" points="190,84.6 267.3,160 190,241 110.9,160" fill="rgba(45,106,79,0.22)" stroke="#2D6A4F" stroke-width="2.5" />
+              <circle id="radar-pulse-ring" class="radar-pulse" cx="190" cy="84.6" r="10" />
+              <circle id="rv-pedagogik" class="radar-vertex" data-c="pedagogik" cx="190" cy="84.6" r="7.5" fill="#E07A5F" stroke="#FFF" stroke-width="2" />
+              <circle id="rv-profesional" class="radar-vertex" data-c="profesional" cx="267.3" cy="160" r="5.5" fill="#1B4332" stroke="#FFF" stroke-width="2" />
+              <circle id="rv-kepribadian" class="radar-vertex" data-c="kepribadian" cx="190" cy="241" r="5.5" fill="#1B4332" stroke="#FFF" stroke-width="2" />
+              <circle id="rv-sosial" class="radar-vertex" data-c="sosial" cx="110.9" cy="160" r="5.5" fill="#1B4332" stroke="#FFF" stroke-width="2" />
+              <text id="rl-pedagogik" data-c="pedagogik" x="190" y="48" text-anchor="middle" class="radar-label">Pedagogik (82%)</text>
+              <text id="rl-profesional" data-c="profesional" x="290" y="164" text-anchor="start" class="radar-label">Prof. (84%)</text>
+              <text id="rl-kepribadian" data-c="kepribadian" x="190" y="278" text-anchor="middle" class="radar-label">Kepribadian (88%)</text>
+              <text id="rl-sosial" data-c="sosial" x="90" y="164" text-anchor="end" class="radar-label">Sosial (86%)</text>
+            </svg>
+
+            <div class="filter-row no-print" style="justify-content:center;margin-top:0;">
+              <button type="button" class="pill-btn active comp-pill" data-c="pedagogik">Pedagogik</button>
+              <button type="button" class="pill-btn comp-pill" data-c="profesional">Profesional</button>
+              <button type="button" class="pill-btn comp-pill" data-c="kepribadian">Kepribadian</button>
+              <button type="button" class="pill-btn comp-pill" data-c="sosial">Sosial</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div>
+                <span id="cd-tag" class="section-kicker" style="margin:0;">Kompetensi 01 / 04</span>
+                <h3 id="cd-title" style="font-size:21px;margin-top:2px;">Kompetensi Pedagogik</h3>
+              </div>
+              <span id="cd-score" class="badge badge-terra" style="font-size:13.5px;padding:6px 12px;">82%</span>
+            </div>
+            <div class="progress-track"><div id="cd-bar" class="progress-bar" style="width:82%;"></div></div>
+            <div class="info-block"><div class="info-label">Kekuatan Saat Ini</div><p id="cd-strength" style="font-size:13.5px;"></p></div>
+            <div class="info-block"><div class="info-label">Bukti Nyata (Karya Portofolio)</div><p id="cd-evidence" style="font-size:13.5px;"></p></div>
+            <div class="focus-box"><div class="info-label">Fokus Peningkatan Menuju PPG</div><p id="cd-focus" style="font-size:13.5px;"></p></div>
+          </div>
+        </div>
+
+        <div id="all-comp-grid" class="all-comp-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. MINI SIMULASI STUDI KASUS SD ==================== -->
+    <section id="simulasi" class="section section-alt no-print">
+      <div class="container">
+        <div class="card">
+          <div class="sim-header">
+            <div>
+              <span class="section-kicker" style="margin:0;">Aplikasi Konsep M1–M5 &amp; Etika Profesi</span>
+              <h2 class="section-title" style="margin-bottom:4px;">Mini Simulasi Studi Kasus SD</h2>
+              <p class="section-desc">Pilih tindakan paling profesional pada 3 skenario nyata di sekolah dasar untuk melihat analisis reflektifnya.</p>
+            </div>
+            <div class="mini-progress-wrap">
+              <span id="sim-progress" class="badge badge-forest">0/3 kasus selesai</span>
+              <div class="mini-track"><div id="sim-bar" class="mini-bar" style="width:0%;"></div></div>
+              <button id="btn-sim-reset" type="button" class="btn btn-outline">Reset</button>
+            </div>
+          </div>
+
+          <div class="filter-row" style="margin-top:0;margin-bottom:14px;">
+            <button type="button" class="pill-btn active sim-tab" data-idx="0">Kasus 1: Literasi &amp; Pembiasaan</button>
+            <button type="button" class="pill-btn sim-tab" data-idx="1">Kasus 2: Diferensiasi &amp; Inklusi</button>
+            <button type="button" class="pill-btn sim-tab" data-idx="2">Kasus 3: Etika &amp; Kolaborasi</button>
+          </div>
+
+          <h3 id="sim-title" style="font-size:17.5px;margin-bottom:6px;"></h3>
+          <p id="sim-desc" style="font-size:13.5px;"></p>
+          <div id="sim-options" class="sim-options"></div>
+          <div id="sim-feedback" class="sim-feedback">
+            <strong id="sim-fb-title" style="display:block;margin-bottom:4px;"></strong>
+            <p id="sim-fb-body"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ROADMAP 4 TAHAP + 12 CHECKLIST ==================== -->
+    <section id="roadmap" class="section">
+      <div class="container">
+        <span class="section-kicker">Komponen 05 · Peta Jalan Karier</span>
+        <h2 class="section-title">Rencana Pengembangan Profesional</h2>
+        <p class="section-desc">Klik setiap tahap untuk membuka langkah konkret, lalu centang target checklist untuk memantau kesiapan karier &amp; PPG.</p>
+
+        <div class="card roadmap-meter no-print">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong style="font-family:var(--font-serif);font-size:16px;color:var(--text);">Kesiapan Karier &amp; PPG</strong>
+            <span id="road-pct" class="badge badge-terra">25% (3/12 target tercapai)</span>
+          </div>
+          <div class="progress-track" style="margin-bottom:4px;"><div id="road-bar" class="progress-bar" style="width:25%;"></div></div>
+        </div>
+
+        <div id="roadmap-timeline" class="timeline"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. DAFTAR PUSTAKA (15 APA) & ORISINALITAS ==================== -->
+    <section id="pustaka" class="section section-alt">
+      <div class="container">
+        <span class="section-kicker">Komponen 06 · Referensi APA &amp; Integritas Akademik</span>
+        <h2 class="section-title">Daftar Pustaka</h2>
+
+        <div class="filter-row no-print">
+          <button type="button" class="pill-btn active bib-tab" data-btype="all">Semua (15)</button>
+          <button type="button" class="pill-btn bib-tab" data-btype="buku">Buku Kontrak Belajar (7)</button>
+          <button type="button" class="pill-btn bib-tab" data-btype="jurnal">Artikel Jurnal (3)</button>
+          <button type="button" class="pill-btn bib-tab" data-btype="regulasi">Regulasi (5)</button>
+        </div>
+
+        <div class="search-row no-print">
+          <input id="bib-search" type="text" class="search-input" placeholder="Cari referensi berdasarkan penulis, judul, atau tahun..." />
+          <span id="bib-count" class="badge badge-forest">Menampilkan 15 dari 15 referensi</span>
+        </div>
+
+        <div class="card">
+          <div id="bib-list" class="bib-list"></div>
+          <p id="bib-empty" class="hidden" style="text-align:center;font-size:13px;color:var(--text-muted);padding:12px 0;">Tidak ada referensi yang cocok dengan pencarian Anda.</p>
+        </div>
+
+        <div class="card orig-box">
+          <h3 style="font-size:19px;margin-bottom:10px;">Pernyataan Orisinalitas &amp; Keterangan Alat Bantu Pendukung</h3>
+          <p style="font-size:13.5px;margin-bottom:10px;">
+            Saya yang bertanda tangan di bawah ini, <strong>Ananda Andromeda Jaya</strong> (NIM: <strong>2586206111</strong>, Kelas <strong>3/D</strong>), menyatakan bahwa seluruh substansi, refleksi perjalanan belajar, analisis empat kompetensi guru, rencana pengembangan diri, dan dokumentasi karya yang tersaji dalam portofolio digital ini merupakan hasil pemikiran dan pengerjaan orisinal saya sendiri.
+          </p>
+          <p style="font-size:13.5px;">
+            Sebagai bentuk transparansi akademik sesuai ketentuan panduan UAS, teknologi AI hanya digunakan secara terbatas sebagai alat bantu pendukung sekunder (<em>supporting tool</em>) untuk penyuntingan tata letak dan kode tampilan website, sedangkan seluruh substansi akademik sepenuhnya menjadi tanggung jawab penulis.
+          </p>
+          <div class="sig-row">
+            <div style="color:var(--text-muted);">Mata Kuliah: Manajemen dan Profesi Pendidikan (MKK702)<br />Dosen Pengampu: Dr. Urip Tisngati, M.Pd.</div>
+            <div style="text-align:right;">Pacitan, Desember 2026<br /><strong style="font-family:var(--font-serif);font-size:16px;color:var(--text);display:inline-block;margin-top:14px;">Ananda Andromeda Jaya</strong><br /><span style="color:var(--accent-dark);font-weight:700;">NIM. 2586206111</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="no-print">
+    <div class="container footer-inner">
+      <div><strong style="font-family:var(--font-serif);font-size:16px;color:#FFF;">Portofolio Digital Profesi Calon Guru SD</strong><br />UAS Pilihan 4 · Manajemen dan Profesi Pendidikan (MKK702) · PGSD STKIP PGRI Pacitan</div>
+      <div>Dosen Pengampu: <strong style="color:#E9C46A;">Dr. Urip Tisngati, M.Pd.</strong><br />© 2026–2027 Ananda Andromeda Jaya (NIM 2586206111 · Kelas 3/D)</div>
+    </div>
+  </footer>
+
+  <nav class="qj-bar no-print" aria-label="Navigasi Cepat">
+    <a href="#beranda" class="qj-a active">Beranda</a>
+    <a href="#refleksi" class="qj-a">Refleksi</a>
+    <a href="#karya" class="qj-a">Karya</a>
+    <a href="#kompetensi" class="qj-a">Kompetensi</a>
+    <a href="#simulasi" class="qj-a">Simulasi</a>
+    <a href="#roadmap" class="qj-a">Roadmap</a>
+    <a href="#pustaka" class="qj-a">Pustaka</a>
+  </nav>
+
+  <!-- Modal 1: Cek 6 Komponen UAS -->
+  <div id="uas-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="uas-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div><span style="font-size:11px;font-weight:700;color:#E9C46A;">NAVIGASI PENILAIAN UAS PILIHAN 4</span><h3 id="uas-modal-title">Cek 6 Komponen Wajib Portofolio</h3></div>
+        <button type="button" class="modal-close" data-close="uas-modal" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:12.5px;color:var(--text-muted);">Bobot Rubrik: <strong>Kelengkapan 25%</strong> · <strong>Kualitas Karya 25%</strong> · <strong>Refleksi &amp; Rencana 35%</strong> · <strong>Desain 15%</strong></p>
+        <div class="rubric-item"><div><strong>1. Profil &amp; Visi Calon Guru SD</strong><br /><span style="font-size:12px;color:var(--text-muted);">Identitas AAJ, Visi &amp; 4 Misi konkret</span></div><a href="#beranda" class="btn btn-outline uas-jump">Buka →</a></div>
+        <div class="rubric-item"><div><strong>2. Refleksi Perjalanan Belajar</strong><br /><span style="font-size:12px;color:var(--text-muted);">Sebelum vs Sesudah + Intisari M1–M5</span></div><a href="#refleksi" class="btn btn-outline uas-jump">Buka →</a></div>
+        <div class="rubric-item"><div><strong>3. Dokumentasi Karya Terbaik (3)</strong><br /><span style="font-size:12px;color:var(--text-muted);">Link Google Drive publik + kaitan CPMK</span></div><a href="#karya" class="btn btn-outline uas-jump">Buka →</a></div>
+        <div class="rubric-item"><div><strong>4. Analisis 4 Kompetensi Guru</strong><br /><span style="font-size:12px;color:var(--text-muted);">Radar Chart 2 Mode + Simulasi Kasus</span></div><a href="#kompetensi" class="btn btn-outline uas-jump">Buka →</a></div>
+        <div class="rubric-item"><div><strong>5. Rencana Pengembangan &amp; PPG</strong><br /><span style="font-size:12px;color:var(--text-muted);">Roadmap 4 tahap + 12 checklist</span></div><a href="#roadmap" class="btn btn-outline uas-jump">Buka →</a></div>
+        <div class="rubric-item"><div><strong>6. Daftar Pustaka &amp; Orisinalitas</strong><br /><span style="font-size:12px;color:var(--text-muted);">15 referensi APA + pernyataan integritas</span></div><a href="#pustaka" class="btn btn-outline uas-jump">Buka →</a></div>
+      </div>
+      <div class="modal-foot">
+        <span class="badge badge-forest">✓ 6/6 Komponen Terpenuhi</span>
+        <button type="button" class="btn btn-primary" data-close="uas-modal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Detail Karya Bertab -->
+  <div id="work-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="wm-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div><span id="wm-badge" style="font-size:11px;font-weight:700;color:#E9C46A;"></span><h3 id="wm-title"></h3></div>
+        <button type="button" class="modal-close" data-close="work-modal" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="tab-group" style="margin:0;">
+          <button type="button" class="tab-btn active wm-tab" data-wtab="ringkasan">Ringkasan Karya</button>
+          <button type="button" class="tab-btn wm-tab" data-wtab="cpmk">Kaitan CPMK</button>
+          <button type="button" class="tab-btn wm-tab" data-wtab="pelajaran">Pelajaran Dipetik</button>
+        </div>
+        <div id="wm-content" class="card" style="padding:15px;box-shadow:none;background:var(--bg);"></div>
+      </div>
+      <div class="modal-foot">
+        <a id="wm-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Buka di Google Drive ↗</a>
+        <button type="button" class="btn btn-primary" data-close="work-modal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="no-print">Berhasil!</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==================== DATA TERSTRUKTUR (DRY) ==================== */
+      var ROLES = ['Calon Guru SD Humanis', 'Penggerak Budaya Literasi', 'Pendidik Karakter & Inklusif', 'Pembelajar Abad 21'];
+
+      var REFLEKSI_DATA = [
+        { code: 'M1', cls: '', title: 'Kepemimpinan Pendidikan dan Kultur Sekolah', body: 'Mutu sekolah tumbuh dari <span class="hl">kepemimpinan kolaboratif</span> dan kultur positif yang dibangun bersama melalui keteladanan kepala sekolah, guru, serta pembiasaan ramah anak setiap hari.' },
+        { code: 'M2', cls: 'sage', title: 'Peran Guru dalam Manajemen Pendidikan', body: 'Guru menjalankan fungsi POAC dalam manajemen kurikulum, peserta didik, sarana prasarana (sarpras), hubungan masyarakat (humas), layanan khusus (perpustakaan/UKS), serta tugas tambahan guru di sekolah.' },
+        { code: 'M3', cls: '', title: 'Manajemen Satuan Pendidikan dalam Implementasi Kurikulum', body: 'Implementasi kurikulum SD mencakup Kokurikuler <span class="hl">7 Kebiasaan Anak Hebat</span>, Pendidikan Inklusi, Program Pembelajaran Individual (PPI), layanan Bimbingan Konseling (BK) di SD, serta Pendidikan Perubahan Iklim.' },
+        { code: 'M4', cls: 'sage', title: 'Implementasi Pendidikan Nilai dan Pembelajaran Mendalam', body: 'Memahami penguatan Pendidikan Karakter (<em>moral knowing, feeling, action</em>), pendekatan <strong>Deep Learning</strong> (<em>Mindful, Meaningful, Joyful</em>), serta Pembelajaran Berdiferensiasi pada konten, proses, dan produk.' },
+        { code: 'M4', cls: '', title: 'Hakikat Profesi dan Kompetensi Guru', body: 'Memahami konsep profesi keguruan sesuai UU No. 14/2005, penghayatan kode etik profesi, peran guru (pendidik, pembimbing, fasilitator, motivator), serta empat kompetensi guru (pedagogik, profesional, kepribadian, sosial).' },
+        { code: 'M5', cls: 'terra', title: 'Kinerja dan Pengembangan Profesionalitas Guru', body: 'Memahami indikator kinerja guru, etos kerja, keterampilan dan tantangan guru abad 21, pengembangan berkelanjutan melalui KKG, serta kesiapan menempuh <span class="hl">Pendidikan Profesi Guru (PPG)</span>.' }
+      ];
+
+      var WORKS_DATA = [
+        {
+          id: 'karya1', bannerCls: '', tag: 'Peta Konsep Visual', cpmkLabel: 'CPMK-1 & 2', cpmkFilter: 'cpmk1 cpmk2',
+          title: 'Kumpulan Mindmap Materi Kuliah (M2–M5)',
+          desc: 'Peta konsep visual terstruktur yang memetakan peran guru dalam manajemen sekolah, implementasi kurikulum (7 Kebiasaan Anak Hebat, inklusi, BK, perubahan iklim), pembelajaran mendalam & berdiferensiasi, hakikat profesi guru, hingga kinerja dan PPG.',
+          badge: 'Peta Konsep Visual · CPMK-1 & CPMK-2',
+          ringkasan: 'Peta konsep visual terstruktur yang memetakan peran guru dalam manajemen sekolah (POAC), implementasi kurikulum (7 Kebiasaan Anak Hebat, inklusi, PPI, BK, perubahan iklim), pembelajaran mendalam & berdiferensiasi, hakikat profesi guru, hingga kinerja dan PPG.',
+          cpmk: 'Membuktikan CPMK-1 (menganalisis konsep manajemen & profesi pendidikan SD) dan CPMK-2 (menyajikan gagasan secara visual, sistematis, dan komunikatif).',
+          pelajaran: 'Menyusun peta konsep melatih saya melihat keterhubungan utuh antara manajemen sekolah, kebijakan kurikulum, dan tanggung jawab profesional guru di kelas.',
+          link: 'https://drive.google.com/drive/folders/19uqzkJglXUvL4fMO4qbVaspLyKm3bZep'
+        },
+        {
+          id: 'karya2', bannerCls: 'b2', tag: 'Analisis Kritis Jurnal', cpmkLabel: 'CPMK-1', cpmkFilter: 'cpmk1',
+          title: 'Reviu Artikel Ilmiah – Peran Kepemimpinan Kepala Sekolah',
+          desc: 'Analisis kritis artikel Rio Irvansyah & Wiwik Wijayanti (JDMP Vol. 10 No. 1, 2025) tentang studi kasus SD Muhammadiyah Jogokariyan dan penerapan 7 peran multifungsi kepala sekolah (Mulyasa) dalam mengatasi kendala mutu.',
+          badge: 'Analisis Kritis Jurnal · CPMK-1',
+          ringkasan: 'Analisis kritis artikel Rio Irvansyah & Wiwik Wijayanti (JDMP Vol. 10 No. 1, 2025) mengenai studi kasus SD Muhammadiyah Jogokariyan dan penerapan 7 peran multifungsi kepala sekolah (Mulyasa) dalam mengatasi kendala mutu.',
+          cpmk: 'Membuktikan CPMK-1 dalam menelaah teori kepemimpinan pendidikan dan praktik peningkatan mutu satuan pendidikan SD berbasis riset empiris.',
+          pelajaran: 'Kepemimpinan kepala sekolah yang efektif membutuhkan sinergi peran sebagai educator, manager, administrator, supervisor, leader, innovator, dan motivator bersama guru.',
+          link: 'https://drive.google.com/drive/folders/1Km2oQw8zcElI9FTxY88CUTuGVqkH49-G'
+        },
+        {
+          id: 'karya3', bannerCls: 'b3', tag: 'Laporan Observasi CBL', cpmkLabel: 'CPMK-1 & 2', cpmkFilter: 'cpmk1 cpmk2',
+          title: 'Laporan Studi Lapangan (CBL / UTS) – SD Negeri 2 Candi',
+          desc: 'Laporan observasi lapangan di SD Negeri 2 Candi (Desa Candi, Kec. Pringkuku, Kab. Pacitan) mengenai praktik pembiasaan, budaya sekolah, literasi, kegiatan keagamaan, dan Gerakan 7 Kebiasaan Anak Indonesia Hebat beserta tantangan & solusinya.',
+          badge: 'Laporan Observasi Lapangan · CPMK-1 & CPMK-2',
+          ringkasan: 'Laporan observasi lapangan di SD Negeri 2 Candi (Desa Candi, Kec. Pringkuku, Kab. Pacitan) mengenai praktik pembiasaan, budaya sekolah, literasi, kegiatan keagamaan, dan penguatan karakter melalui Gerakan 7 Kebiasaan Anak Indonesia Hebat beserta analisis tantangan dan solusinya.',
+          cpmk: 'Membuktikan CPMK-1 (menganalisis fenomena budaya sekolah dengan pijakan regulasi & teori) dan CPMK-2 (merumuskan solusi aplikatif untuk penguatan karakter di SD).',
+          pelajaran: 'Pembiasaan karakter di SD berhasil jika konsisten diteladankan guru setiap hari dan didukung komunikasi erat dengan orang tua siswa.',
+          link: 'https://drive.google.com/drive/folders/1sl70T5ubuQqoMHADHqfry4Q2rDhZjifx'
+        }
+      ];
+
+      var COMP_DATA = {
+        pedagogik: { tag: 'Kompetensi 01 / 04', title: 'Kompetensi Pedagogik', now: 82, ppg: 95, strength: 'Memahami pembelajaran mendalam (deep learning), pembelajaran berdiferensiasi, layanan inklusi & PPI, serta pembiasaan karakter di SD.', evidence: 'Karya 1 (Kumpulan Mindmap M2–M5) dan Karya 3 (Laporan Observasi SD Negeri 2 Candi).', focus: 'Memperbanyak praktik langsung asesmen diagnostik dan manajemen kelas nyata saat PLP hingga PPG.' },
+        profesional: { tag: 'Kompetensi 02 / 04', title: 'Kompetensi Profesional', now: 84, ppg: 96, strength: 'Mampu mensintesis teori manajemen pendidikan, regulasi terbaru, dan menelaah artikel jurnal ilmiah secara kritis.', evidence: 'Karya 2 (Reviu Jurnal JDMP 2025) dan Karya 1 (Mindmap M2–M5).', focus: 'Memperluas literasi riset pendidikan dasar dan penguasaan media ajar digital interaktif.' },
+        kepribadian: { tag: 'Kompetensi 03 / 04', title: 'Kompetensi Kepribadian', now: 88, ppg: 97, strength: 'Komitmen kuat pada etos kerja, ketekunan akademik, kejujuran ilmiah, serta penghayatan kode etik profesi guru.', evidence: 'Kemandirian penyusunan seluruh Karya 1–3 secara orisinal dan refleksi etika profesi.', focus: 'Mengasah ketahanan mental dan kecerdasan emosional menghadapi dilema administrasi sekolah.' },
+        sosial: { tag: 'Kompetensi 04 / 04', title: 'Kompetensi Sosial', now: 86, ppg: 96, strength: 'Komunikasi santun, sikap terbuka dalam diskusi kelompok, serta etika berinteraksi baik dengan sekolah mitra.', evidence: 'Koordinasi dan observasi lapangan Karya 3 di SD Negeri 2 Candi serta kolaborasi di Kelas 3/D.', focus: 'Melatih komunikasi strategis dengan orang tua/wali murid dan jejaring komunitas KKG.' }
+      };
+
+      var SIM_DATA = [
+        {
+          title: 'Kasus 1: Literasi & Pembiasaan di SDN 2 Candi (M1 & M3)',
+          desc: 'Program literasi 15 menit sebelum pelajaran mulai melambat karena siswa kelas III bosan dengan koleksi buku yang sama. Apa langkah profesional Anda?',
+          opts: [
+            { t: 'Menghentikan literasi pagi agar langsung masuk materi ujian.', good: false, fb: 'Kurang tepat. Budaya sekolah positif memerlukan konsistensi pembiasaan, bukan dihentikan saat muncul kendala (M1 & M3).' },
+            { t: 'Merotasi sudut baca bersama pustakawan, menambah buku bergambar menarik, dan mengajak siswa bercerita singkat secara menyenangkan.', good: true, fb: 'Tepat! Menerapkan kepemimpinan kolaboratif, manajemen layanan khusus, dan pembelajaran joyful untuk menjaga kultur literasi (M1, M2, M3).' },
+            { t: 'Mewajibkan siswa merangkum 2 halaman penuh dengan sanksi bagi yang tidak selesai.', good: false, fb: 'Kurang tepat. Pendekatan koersif menurunkan minat baca dan kurang sejalan dengan prinsip sekolah ramah anak (M3 & M4).' }
+          ]
+        },
+        {
+          title: 'Kasus 2: Pembelajaran Berdiferensiasi & Inklusi (M3 & M4)',
+          desc: 'Di kelas IV terdapat satu siswa dengan hambatan konsentrasi ringan yang tertinggal saat mengerjakan soal uraian panjang. Bagaimana strategi Anda?',
+          opts: [
+            { t: 'Menyusun penyesuaian instruksi bertahap (PPI/diferensiasi proses), memberi contoh visual, dan berkoordinasi dengan guru BK/orang tua.', good: true, fb: 'Tepat! Mencerminkan layanan pendidikan inklusi, pembelajaran berdiferensiasi, dan empati pedagogik (M3 & M4).' },
+            { t: 'Menyamakan seluruh target dan waktu pengerjaan tanpa penyesuaian agar dianggap adil.', good: false, fb: 'Kurang tepat. Keadilan dalam pendidikan inklusi berarti memberi dukungan sesuai kebutuhan belajar masing-masing anak (M3 & M4).' },
+            { t: 'Meminta siswa tersebut tidak ikut mengerjakan tugas agar kelas cepat selesai.', good: false, fb: 'Kurang tepat. Setiap peserta didik berhak memperoleh layanan belajar bermutu tanpa diskriminasi (UU No. 20/2003).' }
+          ]
+        },
+        {
+          title: 'Kasus 3: Etika Profesi & Kolaborasi Orang Tua/Rekan (M2 & M4)',
+          desc: 'Terjadi miskomunikasi jadwal kegiatan kokurikuler antara Anda, rekan guru, dan paguyuban orang tua sehingga muncul keluhan di grup WhatsApp. Sikap terbaik Anda?',
+          opts: [
+            { t: 'Membalas dengan nada defensif di grup agar kesalahan tidak diarahkan kepada Anda.', good: false, fb: 'Kurang tepat. Sikap defensif memperkeruh suasana dan bertentangan dengan etika profesi serta kompetensi sosial guru (M4).' },
+            { t: 'Diam saja dan membiarkan kepala sekolah menyelesaikan seluruh keluhan.', good: false, fb: 'Kurang tepat. Guru bertanggung jawab aktif dalam manajemen humas dan koordinasi kegiatan sekolah (M2).' },
+            { t: 'Segera melakukan klarifikasi santun, menyepakati ulang pembagian tugas bersama rekan & kepala sekolah, lalu menyampaikan info resmi yang jelas kepada orang tua.', good: true, fb: 'Tepat! Menunjukkan komunikasi profesional, manajemen POAC, serta etika profesi guru yang santun dan solutif (M2 & M4).' }
+          ]
+        }
+      ];
+
+      var ROADMAP_DATA = [
+        { num: '01', badge: 'Tahap 1 · Semester IV–VI', bCls: 'badge-forest', dotCls: '', cardCls: '', open: true, title: 'Penguatan Akademik, Observasi/PLP SD & Media Ajar Digital', desc: 'Memperdalam praktik manajemen kelas nyata melalui Pengenalan Lapangan Persekolahan (PLP) dan inovasi media ajar digital.', items: [{ id: 'r1', text: 'Memetakan dasar manajemen & profesi guru (M1–M5)', def: true }, { id: 'r2', text: 'Melakukan observasi budaya sekolah langsung di SD mitra', def: true }, { id: 'r3', text: 'Menyusun minimal 3 perangkat ajar berdiferensiasi berbasis digital saat PLP', def: false }] },
+        { num: '02', badge: 'Tahap 2 · Semester VII–VIII', bCls: 'badge-forest', dotCls: '', cardCls: '', open: false, title: 'Riset Skripsi Pendidikan Dasar Bermutu & Portofolio Lulusan', desc: 'Menghasilkan penelitian skripsi aplikatif di jenjang SD/MI serta menyusun portofolio lulusan siap kerja.', items: [{ id: 'r4', text: 'Menyusun proposal & riset skripsi bertema manajemen mutu/karakter SD', def: false }, { id: 'r5', text: 'Mempublikasikan minimal 1 artikel ilmiah di jurnal pendidikan dasar', def: false }, { id: 'r6', text: 'Memutakhirkan portofolio digital lulusan S1 PGSD', def: false }] },
+        { num: '03', badge: 'Tahap 3 · Pasca S1 (Target Utama)', bCls: 'badge-terra', dotCls: 'terra', cardCls: 'highlight', open: false, title: 'Persiapan & Pelaksanaan Pendidikan Profesi Guru (PPG)', desc: 'Menempuh Pendidikan Profesi Guru (PPG) untuk meraih sertifikasi pendidik profesional sesuai UU No. 14 Tahun 2005.', items: [{ id: 'r7', text: 'Lulus seleksi substantif, literasi-numerasi, dan wawancara PPG PGSD', def: false }, { id: 'r8', text: 'Menuntaskan PPL dan Penelitian Tindakan Kelas (PTK) kolaboratif', def: false }, { id: 'r9', text: 'Lulus UKPPPG dan memperoleh Sertifikat Pendidik profesional', def: false }] },
+        { num: '04', badge: 'Tahap 4 · Karier Guru Abad 21', bCls: 'badge-forest', dotCls: '', cardCls: '', open: false, title: 'Aktif di KKG, Literasi Digital/AI Edukatif & Inovasi Budaya Sekolah', desc: 'Berkontribusi aktif sebagai guru pembelajar sepanjang hayat yang adaptif terhadap teknologi, deep learning, dan budaya sekolah inklusif.', items: [{ id: 'r10', text: 'Menguasai dasar pemanfaatan literasi digital & AI edukatif secara etis', def: true }, { id: 'r11', text: 'Aktif berbagi praktik baik di Kelompok Kerja Guru (KKG)', def: false }, { id: 'r12', text: 'Menerapkan deep learning, diferensiasi & inovasi budaya sekolah inklusif', def: false }] }
+      ];
+
+      var BIB_DATA = [
+        { type: 'buku', text: 'Aliyyah, R. R., dkk. (2019). <em>Manajemen Pendidikan</em>. Jakarta: Penerbit Akademik.' },
+        { type: 'buku', text: 'Ananda, R. (2018). <em>Profesi Pendidikan dan Tenaga Kependidikan</em>. Medan: LPPPI.' },
+        { type: 'buku', text: 'Karuru, P., &amp; Tangkeallo, D. I. (2017). <em>Profesi Kependidikan</em>. Makassar: Penerbit Pendidikan.' },
+        { type: 'buku', text: 'Nurjan, S. (2015). <em>Profesi Keguruan: Konsep dan Aplikasi</em>. Yogyakarta: Samudra Biru.' },
+        { type: 'buku', text: 'Sewang, A. (2015). <em>Manajemen Pendidikan</em>. Malang: Wineka Media.' },
+        { type: 'buku', text: 'Sherly, dkk. (2020). <em>Manajemen Pendidikan: Tinjauan Teori dan Praktis</em>. Bandung: Widina Bhakti Persada.' },
+        { type: 'buku', text: 'Simanjuntak, E. (2020). <em>Profesi Kependidikan</em>. Medan: Yayasan Kita Menulis.' },
+        { type: 'jurnal', text: 'Farahdiba, E. F., &amp; Tirtoni, F. (2026). Implementasi budaya sekolah dan penguatan pendidikan karakter di sekolah dasar. <em>Jurnal Pendidikan Dasar Indonesia</em>.' },
+        { type: 'jurnal', text: 'Irvansyah, R., &amp; Wijayanti, W. (2025). Peran kepemimpinan kepala sekolah dalam meningkatkan kualitas pendidikan. <em>Jurnal Dinamika Manajemen Pendidikan (JDMP)</em>, 10(1), 29–38.' },
+        { type: 'jurnal', text: 'Kalpika, et al. (2026). Pembelajaran mendalam dan berdiferensiasi dalam meningkatkan mutu pendidikan dasar. <em>Jurnal Inovasi Pendidikan Dasar</em>.' },
+        { type: 'regulasi', text: 'Kementerian Pendidikan dan Kebudayaan. (2015). <em>Permendikbud Nomor 23 Tahun 2015 tentang Penumbuhan Budi Pekerti</em>. Jakarta.' },
+        { type: 'regulasi', text: 'Kemendikdasmen, Kemendagri, &amp; Kemenag. (2025). <em>Surat Edaran Bersama (SEB) 3 Menteri Nomor 1 Tahun 2025 tentang Penguatan Pendidikan Karakter melalui Gerakan 7 Kebiasaan Anak Indonesia Hebat</em>. Jakarta.' },
+        { type: 'regulasi', text: 'Republik Indonesia. (2003). <em>Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional</em>. Jakarta.' },
+        { type: 'regulasi', text: 'Republik Indonesia. (2005). <em>Undang-Undang Nomor 14 Tahun 2005 tentang Guru dan Dosen</em>. Jakarta.' },
+        { type: 'regulasi', text: 'Republik Indonesia. (2017). <em>Peraturan Presiden Nomor 87 Tahun 2017 tentang Penguatan Pendidikan Karakter</em>. Jakarta.' }
+      ];
+
+      /* ==================== HELPERS AMAN ==================== */
+      var memStore = {};
+      function safeGet(key) {
+        try { return localStorage.getItem(key); } catch (e) { return memStore[key] || null; }
+      }
+      function safeSet(key, val) {
+        memStore[key] = val;
+        try { localStorage.setItem(key, val); } catch (e) {}
+      }
+      function $(id) { return document.getElementById(id); }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var t = $('toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            navigator.clipboard.writeText(text).then(function () { showToast('Sitasi APA berhasil disalin!'); }, function () { fallbackCopy(text); });
+            return;
+          } catch (e) {}
+        }
+        fallbackCopy(text);
+      }
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast('Sitasi APA berhasil disalin!');
+      }
+
+      function triggerConfetti(msg) {
+        var colors = ['#1B4332', '#E07A5F', '#F4A261', '#FEF08A', '#2D6A4F'];
+        var cx = window.innerWidth / 2;
+        var cy = window.innerHeight * 0.42;
+        for (var i = 0; i < 26; i++) {
+          var p = document.createElement('span');
+          p.className = 'confetti-piece';
+          p.style.left = cx + 'px';
+          p.style.top = cy + 'px';
+          p.style.backgroundColor = colors[i % colors.length];
+          var angle = (Math.PI * 2 * i) / 26 + Math.random() * 0.3;
+          var dist = 70 + Math.random() * 130;
+          p.style.setProperty('--dx', Math.round(Math.cos(angle) * dist) + 'px');
+          p.style.setProperty('--dy', Math.round(Math.sin(angle) * dist - 30) + 'px');
+          p.style.setProperty('--rot', Math.round(Math.random() * 480 - 240) + 'deg');
+          document.body.appendChild(p);
+          (function (node) { setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 1200); })(p);
+        }
+        if (msg) showToast(msg);
+      }
+
+      /* ==================== INIT UTAMA ==================== */
+      function init() {
+        var chevronSVG = '<svg class="acc-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>';
+
+        /* 1. Theme */
+        var themeIcon = $('theme-icon');
+        if (safeGet('pgsd-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+          if (themeIcon) themeIcon.textContent = '☀️';
+        }
+        var themeBtn = $('theme-btn');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function () {
+            var isDark = document.documentElement.classList.toggle('dark');
+            if (themeIcon) themeIcon.textContent = isDark ? '☀️' : '🌙';
+            safeSet('pgsd-theme', isDark ? 'dark' : 'light');
+          });
+        }
+
+        /* 2. Mobile Menu & Modals */
+        var mobMenu = $('mobile-menu');
+        var menuToggle = $('menu-toggle');
+        if (menuToggle && mobMenu) {
+          menuToggle.addEventListener('click', function () { mobMenu.classList.toggle('open'); });
+        }
+        document.querySelectorAll('.mob-link').forEach(function (a) {
+          a.addEventListener('click', function () { if (mobMenu) mobMenu.classList.remove('open'); });
+        });
+
+        function openModal(id) {
+          var m = $(id);
+          if (m) { m.classList.add('open'); document.body.style.overflow = 'hidden'; }
+        }
+        function closeModal(id) {
+          var m = $(id);
+          if (m) { m.classList.remove('open'); document.body.style.overflow = ''; }
+        }
+
+        ['btn-uas-nav', 'btn-uas-hero', 'btn-uas-mobile'].forEach(function (id) {
+          var b = $(id);
+          if (b) b.addEventListener('click', function () { if (mobMenu) mobMenu.classList.remove('open'); openModal('uas-modal'); });
+        });
+        document.querySelectorAll('[data-close]').forEach(function (b) {
+          b.addEventListener('click', function () { closeModal(b.getAttribute('data-close')); });
+        });
+        document.querySelectorAll('.uas-jump').forEach(function (a) {
+          a.addEventListener('click', function () { closeModal('uas-modal'); });
+        });
+        document.querySelectorAll('.modal-backdrop').forEach(function (bd) {
+          bd.addEventListener('click', function (e) { if (e.target === bd) closeModal(bd.id); });
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') { closeModal('uas-modal'); closeModal('work-modal'); }
+        });
+
+        /* 3. Foto Profil Manual via FileReader (ZERO 404) */
+        var photoInput = $('photo-input');
+        var photoBtn = $('btn-photo-trigger');
+        if (photoBtn && photoInput) {
+          photoBtn.addEventListener('click', function () { photoInput.click(); });
+          photoInput.addEventListener('change', function (e) {
+            var file = e.target.files && e.target.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function (ev) {
+              var src = ev.target && ev.target.result;
+              if (!src) return;
+              var hp = $('hero-photo'), pp = $('print-photo'), mg = $('hero-monogram');
+              if (hp) { hp.src = src; hp.classList.add('loaded'); }
+              if (pp) { pp.src = src; pp.classList.add('loaded'); }
+              if (mg) mg.classList.add('hide');
+              showToast('Foto profil berhasil diperbarui!');
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        /* 4. Typewriter & Counter */
+        var twEl = $('tw-text');
+        if (twEl) {
+          var rIdx = 0, cIdx = ROLES[0].length, deleting = true;
+          setInterval(function () {
+            var word = ROLES[rIdx];
+            if (deleting) {
+              cIdx--;
+              if (cIdx <= 0) { deleting = false; rIdx = (rIdx + 1) % ROLES.length; }
+            } else {
+              cIdx++;
+              if (cIdx >= word.length + 8) { deleting = true; cIdx = word.length; }
+            }
+            twEl.textContent = word.slice(0, Math.min(cIdx, word.length));
+          }, 85);
+        }
+
+        document.querySelectorAll('[data-count]').forEach(function (el) {
+          var target = parseInt(el.getAttribute('data-count'), 10);
+          if (!target) return;
+          var start = null, dur = 800;
+          function tick(ts) {
+            if (!start) start = ts;
+            var p = Math.min((ts - start) / dur, 1);
+            el.textContent = Math.max(1, Math.round((1 - Math.pow(1 - p, 3)) * target));
+            if (p < 1) requestAnimationFrame(tick);
+            else el.textContent = target;
+          }
+          requestAnimationFrame(tick);
+        });
+
+        /* Button Ripple */
+        document.addEventListener('click', function (e) {
+          var btn = e.target.closest ? e.target.closest('.btn') : null;
+          if (!btn) return;
+          var r = btn.getBoundingClientRect();
+          var sz = Math.max(r.width, r.height);
+          var sp = document.createElement('span');
+          sp.className = 'btn-ripple';
+          sp.style.width = sp.style.height = sz + 'px';
+          sp.style.left = (e.clientX - r.left - sz / 2) + 'px';
+          sp.style.top = (e.clientY - r.top - sz / 2) + 'px';
+          btn.appendChild(sp);
+          setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 600);
+        });
+
+        /* 5. Scroll Progress & Scroll Spy */
+        window.addEventListener('scroll', function () {
+          var top = window.scrollY || document.documentElement.scrollTop;
+          var h = document.documentElement.scrollHeight - window.innerHeight;
+          var bar = $('scroll-progress');
+          if (bar) bar.style.width = (h > 0 ? (top / h) * 100 : 0) + '%';
+          var ids = ['beranda', 'refleksi', 'karya', 'kompetensi', 'simulasi', 'roadmap', 'pustaka'];
+          var cur = 'beranda';
+          ids.forEach(function (id) {
+            var el = $(id);
+            if (el && top >= el.offsetTop - 170) cur = id;
+          });
+          document.querySelectorAll('.nav-a, .qj-a').forEach(function (a) {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+          });
+        }, { passive: true });
+
+        /* 6. Refleksi Compare & Accordion M1-M5 */
+        document.querySelectorAll('.cmp-tab').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('.cmp-tab').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            var mode = btn.getAttribute('data-mode');
+            var g = $('compare-grid'), cb = $('card-before'), ca = $('card-after');
+            if (!g || !cb || !ca) return;
+            g.classList.toggle('two-col', mode === 'both');
+            cb.classList.toggle('hidden', mode === 'after');
+            ca.classList.toggle('hidden', mode === 'before');
+          });
+        });
+
+        var accList = $('acc-list');
+        if (accList) {
+          accList.innerHTML = REFLEKSI_DATA.map(function (it, i) {
+            return '<div class="acc-item' + (i === 0 ? ' open' : '') + '" data-read="' + (i === 0 ? 'true' : 'false') + '">' +
+              '<button type="button" class="acc-btn"><span class="acc-left"><span class="m-badge ' + it.cls + '">' + it.code + '</span><span class="acc-title">' + it.title + '</span></span>' + chevronSVG + '</button>' +
+              '<div class="acc-body-wrap"><div class="acc-body-inner"><div class="acc-body">' + it.body + '</div></div></div></div>';
+          }).join('');
+
+          function updateRead() {
+            var items = accList.querySelectorAll('.acc-item');
+            var read = 0;
+            items.forEach(function (it) { if (it.getAttribute('data-read') === 'true') read++; });
+            var rs = $('read-status'), rb = $('read-bar');
+            if (rs) rs.textContent = read + '/' + items.length + ' materi terbaca';
+            if (rb) rb.style.width = ((read / items.length) * 100) + '%';
+          }
+          accList.querySelectorAll('.acc-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var item = btn.parentElement;
+              if (item.classList.toggle('open')) item.setAttribute('data-read', 'true');
+              updateRead();
+            });
+          });
+          var accAllOpen = false;
+          var accToggleAll = $('acc-toggle-all');
+          if (accToggleAll) {
+            accToggleAll.addEventListener('click', function () {
+              accAllOpen = !accAllOpen;
+              accList.querySelectorAll('.acc-item').forEach(function (it) {
+                it.classList.toggle('open', accAllOpen);
+                if (accAllOpen) it.setAttribute('data-read', 'true');
+              });
+              accToggleAll.textContent = accAllOpen ? 'Tutup Semua' : 'Buka Semua';
+              updateRead();
+            });
+          }
+          updateRead();
+        }
+
+        /* 7. Karya Terbaik & Modal Bertab */
+        var worksGrid = $('works-grid');
+        var activeWork = WORKS_DATA[0];
+        function renderWorkModalTab(tabKey) {
+          document.querySelectorAll('.wm-tab').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-wtab') === tabKey); });
+          var wc = $('wm-content');
+          if (wc && activeWork) wc.textContent = activeWork[tabKey];
+        }
+        function openWork(id) {
+          var found = WORKS_DATA.filter(function (w) { return w.id === id; })[0];
+          if (!found) return;
+          activeWork = found;
+          if ($('wm-badge')) $('wm-badge').textContent = found.badge;
+          if ($('wm-title')) $('wm-title').textContent = found.title;
+          if ($('wm-link')) $('wm-link').href = found.link;
+          renderWorkModalTab('ringkasan');
+          openModal('work-modal');
+        }
+        document.querySelectorAll('.wm-tab').forEach(function (b) {
+          b.addEventListener('click', function () { renderWorkModalTab(b.getAttribute('data-wtab')); });
+        });
+
+        if (worksGrid) {
+          worksGrid.innerHTML = WORKS_DATA.map(function (w) {
+            return '<article class="work-card" data-cpmk="' + w.cpmkFilter + '">' +
+              '<div class="work-banner ' + w.bannerCls + '" data-open-work="' + w.id + '"><div class="work-banner-top"><span class="work-tag">' + w.tag + '</span><span class="work-cpmk">' + w.cpmkLabel + '</span></div><h3>' + w.title + '</h3></div>' +
+              '<div class="work-body"><p>' + w.desc + '</p><div class="work-footer no-print"><button type="button" class="btn btn-outline" data-open-work="' + w.id + '">Lihat Detail</button><a href="' + w.link + '" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Google Drive ↗</a></div></div></article>';
+          }).join('');
+          worksGrid.querySelectorAll('[data-open-work]').forEach(function (el) {
+            el.addEventListener('click', function () { openWork(el.getAttribute('data-open-work')); });
+          });
+        }
+        document.querySelectorAll('.work-filter').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('.work-filter').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            var cat = btn.getAttribute('data-filter');
+            document.querySelectorAll('.work-card').forEach(function (c) {
+              var tags = c.getAttribute('data-cpmk') || '';
+              c.classList.toggle('hidden', cat !== 'all' && tags.indexOf(cat) === -1);
+            });
+          });
+        });
+
+        /* 8. Radar Chart 2 Mode (Smooth Morphing rAF) & 4 Kompetensi */
+        var CX = 190, CY = 160, R = 92;
+        var compKeys = ['pedagogik', 'profesional', 'kepribadian', 'sosial'];
+        var activeMode = 'now', activeComp = 'pedagogik', morphRAF = null;
+        var curVals = { pedagogik: 82, profesional: 84, kepribadian: 88, sosial: 86 };
+
+        function calcPts(vals) {
+          return {
+            pedagogik: [CX, CY - (vals.pedagogik / 100) * R],
+            profesional: [CX + (vals.profesional / 100) * R, CY],
+            kepribadian: [CX, CY + (vals.kepribadian / 100) * R],
+            sosial: [CX - (vals.sosial / 100) * R, CY]
+          };
+        }
+        function drawRadar(vals, mode) {
+          var pts = calcPts(vals);
+          var poly = $('radar-poly');
+          if (poly) {
+            poly.setAttribute('points', compKeys.map(function (k) { return pts[k][0].toFixed(1) + ',' + pts[k][1].toFixed(1); }).join(' '));
+            poly.setAttribute('fill', mode === 'ppg' ? 'rgba(224,122,95,0.22)' : 'rgba(45,106,79,0.22)');
+            poly.setAttribute('stroke', mode === 'ppg' ? '#E07A5F' : '#2D6A4F');
+          }
+          compKeys.forEach(function (k) {
+            var v = $('rv-' + k);
+            if (v) { v.setAttribute('cx', pts[k][0].toFixed(1)); v.setAttribute('cy', pts[k][1].toFixed(1)); }
+          });
+          var ring = $('radar-pulse-ring');
+          if (ring && pts[activeComp]) {
+            ring.setAttribute('cx', pts[activeComp][0].toFixed(1));
+            ring.setAttribute('cy', pts[activeComp][1].toFixed(1));
+          }
+        }
+        function selectComp(key) {
+          activeComp = key;
+          var d = COMP_DATA[key];
+          if (!d) return;
+          var sc = d[activeMode] + '%';
+          if ($('cd-tag')) $('cd-tag').textContent = d.tag + (activeMode === 'ppg' ? ' · Target PPG' : ' · Sem. III');
+          if ($('cd-title')) $('cd-title').textContent = d.title;
+          if ($('cd-score')) $('cd-score').textContent = sc;
+          if ($('cd-bar')) $('cd-bar').style.width = sc;
+          if ($('cd-strength')) $('cd-strength').textContent = d.strength;
+          if ($('cd-evidence')) $('cd-evidence').textContent = d.evidence;
+          if ($('cd-focus')) $('cd-focus').textContent = d.focus;
+          compKeys.forEach(function (k) {
+            var v = $('rv-' + k);
+            if (v) { v.setAttribute('r', k === key ? '7.5' : '5.5'); v.setAttribute('fill', k === key ? '#E07A5F' : '#1B4332'); }
+          });
+          document.querySelectorAll('.comp-pill').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-c') === key); });
+          drawRadar(curVals, activeMode);
+        }
+        function switchRadarMode(mode) {
+          activeMode = mode;
+          document.querySelectorAll('.radar-mode').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-rmode') === mode); });
+          var from = { pedagogik: curVals.pedagogik, profesional: curVals.profesional, kepribadian: curVals.kepribadian, sosial: curVals.sosial };
+          var to = { pedagogik: COMP_DATA.pedagogik[mode], profesional: COMP_DATA.profesional[mode], kepribadian: COMP_DATA.kepribadian[mode], sosial: COMP_DATA.sosial[mode] };
+          if ($('rl-pedagogik')) $('rl-pedagogik').textContent = 'Pedagogik (' + to.pedagogik + '%)';
+          if ($('rl-profesional')) $('rl-profesional').textContent = 'Prof. (' + to.profesional + '%)';
+          if ($('rl-kepribadian')) $('rl-kepribadian').textContent = 'Kepribadian (' + to.kepribadian + '%)';
+          if ($('rl-sosial')) $('rl-sosial').textContent = 'Sosial (' + to.sosial + '%)';
+          if (morphRAF) cancelAnimationFrame(morphRAF);
+          var start = null, dur = 420;
+          function step(ts) {
+            if (!start) start = ts;
+            var p = Math.min((ts - start) / dur, 1);
+            var e = 1 - Math.pow(1 - p, 3);
+            compKeys.forEach(function (k) { curVals[k] = from[k] + (to[k] - from[k]) * e; });
+            drawRadar(curVals, mode);
+            if (p < 1) morphRAF = requestAnimationFrame(step);
+            else morphRAF = null;
+          }
+          morphRAF = requestAnimationFrame(step);
+          selectComp(activeComp);
+        }
+
+        document.querySelectorAll('.radar-mode').forEach(function (b) {
+          b.addEventListener('click', function () { switchRadarMode(b.getAttribute('data-rmode')); });
+        });
+        document.querySelectorAll('[data-c]').forEach(function (el) {
+          el.addEventListener('click', function () { selectComp(el.getAttribute('data-c')); });
+        });
+        var allCompGrid = $('all-comp-grid');
+        if (allCompGrid) {
+          allCompGrid.innerHTML = compKeys.map(function (k, i) {
+            var d = COMP_DATA[k];
+            return '<div class="card"><h3 style="font-size:17px;margin-bottom:8px;">' + (i + 1) + '. ' + d.title + ' (' + d.now + '% → Target ' + d.ppg + '%)</h3>' +
+              '<p style="font-size:13px;"><strong>Kekuatan:</strong> ' + d.strength + '<br /><strong>Bukti:</strong> ' + d.evidence + '<br /><strong>Fokus:</strong> ' + d.focus + '</p></div>';
+          }).join('');
+        }
+        var btnAllComp = $('btn-all-comp');
+        if (btnAllComp && allCompGrid) {
+          btnAllComp.addEventListener('click', function () {
+            var show = allCompGrid.classList.toggle('show');
+            btnAllComp.textContent = show ? 'Sembunyikan Ringkasan' : 'Tampilkan Semua 4 Kompetensi';
+          });
+        }
+        selectComp('pedagogik');
+
+        /* 9. Mini Simulasi 3 Studi Kasus SD */
+        var simSolved = {}, simCelebrated = false;
+        function renderSim(idx) {
+          var c = SIM_DATA[idx];
+          if (!c) return;
+          document.querySelectorAll('.sim-tab').forEach(function (b, i) { b.classList.toggle('active', i === idx); });
+          if ($('sim-title')) $('sim-title').textContent = c.title;
+          if ($('sim-desc')) $('sim-desc').textContent = c.desc;
+          var wrap = $('sim-options');
+          if (wrap) {
+            wrap.innerHTML = '';
+            var chosen = simSolved[idx];
+            c.opts.forEach(function (o, oi) {
+              var btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'sim-opt' + (chosen === oi ? (o.good ? ' selected-good' : ' selected-warn') : '');
+              btn.innerHTML = '<span class="opt-letter">' + ['A', 'B', 'C'][oi] + '</span><span>' + o.t + '</span>';
+              btn.addEventListener('click', function () { simSolved[idx] = oi; renderSim(idx); });
+              wrap.appendChild(btn);
+            });
+          }
+          var fb = $('sim-feedback');
+          if (fb) {
+            if (simSolved[idx] !== undefined) {
+              var sel = c.opts[simSolved[idx]];
+              fb.className = 'sim-feedback show ' + (sel.good ? 'good' : 'warn');
+              if ($('sim-fb-title')) $('sim-fb-title').textContent = sel.good ? 'Analisis Reflektif: Langkah Tepat' : 'Analisis Reflektif: Perlu Ditinjau Ulang';
+              if ($('sim-fb-body')) $('sim-fb-body').textContent = sel.fb;
+            } else {
+              fb.className = 'sim-feedback';
+            }
+          }
+          var done = Object.keys(simSolved).length;
+          if ($('sim-progress')) $('sim-progress').textContent = done + '/3 kasus selesai';
+          if ($('sim-bar')) $('sim-bar').style.width = ((done / 3) * 100) + '%';
+          if (done === 3 && !simCelebrated) {
+            simCelebrated = true;
+            triggerConfetti('Hebat! 3/3 Simulasi Studi Kasus SD selesai!');
+          }
+        }
+        document.querySelectorAll('.sim-tab').forEach(function (b) {
+          b.addEventListener('click', function () { renderSim(parseInt(b.getAttribute('data-idx'), 10) || 0); });
+        });
+        if ($('btn-sim-reset')) $('btn-sim-reset').addEventListener('click', function () { simSolved = {}; simCelebrated = false; renderSim(0); });
+        renderSim(0);
+
+        /* 10. Roadmap 4 Tahap + 12 Checklist */
+        var roadWrap = $('roadmap-timeline');
+        var roadCelebrated = false;
+        if (roadWrap) {
+          var savedRoad = null;
+          try { savedRoad = JSON.parse(safeGet('pgsd-roadmap') || 'null'); } catch (e) {}
+          roadWrap.innerHTML = ROADMAP_DATA.map(function (st) {
+            var chks = st.items.map(function (it) {
+              var checked = savedRoad && typeof savedRoad[it.id] === 'boolean' ? savedRoad[it.id] : it.def;
+              return '<label class="check-row' + (checked ? ' checked' : '') + '"><input type="checkbox" class="road-chk" data-id="' + it.id + '"' + (checked ? ' checked' : '') + ' /><span>' + it.text + '</span></label>';
+            }).join('');
+            return '<div class="tl-item' + (st.open ? ' open' : '') + '"><div class="tl-dot ' + st.dotCls + '">' + st.num + '</div>' +
+              '<div class="tl-card ' + st.cardCls + '"><button type="button" class="tl-btn"><div><span class="badge ' + st.bCls + '">' + st.badge + '</span><h3 style="font-size:17.5px;margin-top:6px;">' + st.title + '</h3></div>' + chevronSVG + '</button>' +
+              '<div class="tl-detail-wrap"><div class="tl-detail-inner"><div class="tl-detail"><p>' + st.desc + '</p><div class="check-list">' + chks + '</div></div></div></div></div></div>';
+          }).join('');
+
+          function updateRoadmap(userAct) {
+            var checks = roadWrap.querySelectorAll('.road-chk');
+            var done = 0, state = {};
+            checks.forEach(function (chk) {
+              var ok = chk.checked;
+              chk.closest('.check-row').classList.toggle('checked', ok);
+              state[chk.getAttribute('data-id')] = ok;
+              if (ok) done++;
+            });
+            var pct = Math.round((done / checks.length) * 100);
+            if ($('road-pct')) $('road-pct').textContent = pct + '% (' + done + '/' + checks.length + ' target tercapai)';
+            if ($('road-bar')) $('road-bar').style.width = pct + '%';
+            safeSet('pgsd-roadmap', JSON.stringify(state));
+            if (pct === 100 && userAct && !roadCelebrated) {
+              roadCelebrated = true;
+              triggerConfetti('Luar biasa! 100% Target Roadmap & PPG tercapai!');
+            } else if (pct < 100) { roadCelebrated = false; }
+          }
+          roadWrap.querySelectorAll('.tl-btn').forEach(function (b) {
+            b.addEventListener('click', function () { b.closest('.tl-item').classList.toggle('open'); });
+          });
+          roadWrap.querySelectorAll('.check-row').forEach(function (row) {
+            row.addEventListener('click', function (e) { e.stopPropagation(); });
+          });
+          roadWrap.querySelectorAll('.road-chk').forEach(function (chk) {
+            chk.addEventListener('change', function () { updateRoadmap(true); });
+          });
+          updateRoadmap(false);
+        }
+
+        /* 11. Daftar Pustaka (15 APA) + Filter + Live Search + Copy APA */
+        var bibList = $('bib-list'), currentBib = 'all';
+        if (bibList) {
+          bibList.innerHTML = BIB_DATA.map(function (b) {
+            return '<div class="bib-item" data-type="' + b.type + '"><p class="bib-text">' + b.text + '</p><button type="button" class="btn btn-outline no-print bib-copy">Salin APA</button></div>';
+          }).join('');
+          bibList.querySelectorAll('.bib-copy').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var txt = btn.parentElement.querySelector('.bib-text').textContent.trim();
+              copyText(txt);
+            });
+          });
+        }
+        function applyBib() {
+          var q = (($('bib-search') && $('bib-search').value) || '').toLowerCase().trim();
+          var cnt = 0;
+          document.querySelectorAll('.bib-item').forEach(function (it) {
+            var ok = (currentBib === 'all' || it.getAttribute('data-type') === currentBib) && (!q || it.querySelector('.bib-text').textContent.toLowerCase().indexOf(q) !== -1);
+            it.classList.toggle('hidden', !ok);
+            if (ok) cnt++;
+          });
+          if ($('bib-count')) $('bib-count').textContent = 'Menampilkan ' + cnt + ' dari 15 referensi';
+          if ($('bib-empty')) $('bib-empty').classList.toggle('hidden', cnt > 0);
+        }
+        document.querySelectorAll('.bib-tab').forEach(function (b) {
+          b.addEventListener('click', function () {
+            document.querySelectorAll('.bib-tab').forEach(function (x) { x.classList.remove('active'); });
+            b.classList.add('active');
+            currentBib = b.getAttribute('data-btype');
+            applyBib();
+          });
+        });
+        if ($('bib-search')) $('bib-search').addEventListener('input', applyBib);
+
+        /* 12. Cetak PDF */
+        if ($('btn-print')) {
+          $('btn-print').addEventListener('click', function () {
+            document.querySelectorAll('.acc-item, .tl-item').forEach(function (el) { el.classList.add('open'); });
+            document.querySelectorAll('.bib-item, .work-card').forEach(function (el) { el.classList.remove('hidden'); });
+            window.print();
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
